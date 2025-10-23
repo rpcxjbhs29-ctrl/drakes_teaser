@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This selector changes the button's look when it's pressed -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- This is the style when the button is pressed -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <!-- A darker red when pressed -->
+            <solid android:color="#4A0000" />
+            <!-- A bright red pixel-style border -->
+            <stroke android:width="4dp" android:color="#FF0000" />
+            <!-- No rounded corners for a sharp pixel look -->
+            <corners android:radius="0dp" />
+        </shape>
+    </item>
+
+    <!-- This is the default, normal style -->
+    <item>
+        <shape android:shape="rectangle">
+            <!-- Standard red color -->
+            <solid android:color="#430000" />
+            <!-- A bright red pixel-style border -->
+            <stroke android:width="2dp" android:color="#FF0000" />
+            <corners android:radius="0dp" />
+        </shape>
+    </item>
+</selector>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.sirvivar.hellokitty"> <!-- Added your package name -->
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.HELLOKITTY"
+        tools:targetApi="31"> <!-- Added targetApi for tools -->
+
+        <!--
+          This is the correct way to declare your MainActivity.
+          It's nested inside the <application> tag.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"> <!-- exported="true" is required for launcher activities -->
+
+            <!-- This intent-filter tells Android that this is the main entry point -->
+            <!-- and should be shown in the app launcher. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- You can add other activities here later, e.g.: -->
+        <!-- <activity android:name=".GameActivity" /> -->
+        <!-- <activity android:name=".OptionsActivity" /> -->
+
+    </application>
+
+</manifest>
