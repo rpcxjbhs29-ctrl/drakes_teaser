@@ -20,15 +20,15 @@
         -->
         <activity
             android:name=".MainActivity"
-            android:exported="true"> <!-- exported="true" is required for launcher activities -->
-
-            <!-- This intent-filter tells Android that this is the main entry point -->
-            <!-- and should be shown in the app launcher. -->
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".GameActivity" />
+
+        <activity android:name=".LevelSelectActivity" />
 
         <!-- You can add other activities here later, e.g.: -->
         <!-- <activity android:name=".GameActivity" /> -->
