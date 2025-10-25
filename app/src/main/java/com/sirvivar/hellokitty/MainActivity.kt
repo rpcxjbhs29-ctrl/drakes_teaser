@@ -11,7 +11,7 @@ class MainActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_main)
-        supportActionBar?.hide()
+
 
         // Find the buttons from the layout file using their IDs
         val startButton: Button = findViewById(R.id.startButton)

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".levels.Level1Activity">
+
+    <!-- Background Image & Overlay -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/vampire_background1" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#A0000000" />
+
+    <!-- Circular Back Button -->
+    <ImageButton
+        android:id="@+id/backButton"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/circular_button_background"
+        android:contentDescription="Back to levels"
+        android:src="@drawable/ic_arrow_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Level Title -->
+    <TextView
+        android:id="@+id/titleTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="64dp"
+        android:fontFamily="serif-monospace"
+        android:text="Level 1: The Perfect Draught"
+        android:textColor="#F0F0F0"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:shadowColor="#8F0000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Instructions -->
+    <TextView
+        android:id="@+id/instructionsTextView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:text="The master requires exactly 4 units of blood. Use the 3 and 5-unit goblets to measure it precisely."
+        android:textColor="#E0E0E0"
+        android:textSize="18sp"
+        app:layout_constraintTop_toBottomOf="@id/titleTextView"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Goblet UI Container -->
+    <LinearLayout
+        android:id="@+id/gobletContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="bottom"
+        app:layout_constraintTop_toBottomOf="@id/instructionsTextView"
+        app:layout_constraintBottom_toTopOf="@id/controlsContainer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Goblet 3 -->
+        <LinearLayout
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:layout_margin="16dp">
+
+            <FrameLayout
+                android:layout_width="80dp"
+                android:layout_height="150dp"
+                android:background="#505050"
+                android:padding="4dp">
+                <View
+                    android:id="@+id/liquidView3"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:background="#8F0000"
+                    android:layout_gravity="bottom"/>
+            </FrameLayout>
+            <TextView
+                android:id="@+id/goblet3Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 / 3"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:fontFamily="monospace"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <!-- Goblet 5 -->
+        <LinearLayout
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:layout_margin="16dp">
+
+            <FrameLayout
+                android:layout_width="100dp"
+                android:layout_height="250dp"
+                android:background="#505050"
+                android:padding="4dp">
+                <View
+                    android:id="@+id/liquidView5"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:background="#8F0000"
+                    android:layout_gravity="bottom"/>
+            </FrameLayout>
+            <TextView
+                android:id="@+id/goblet5Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 / 5"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:fontFamily="monospace"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Controls Container -->
+    <GridLayout
+        android:id="@+id/controlsContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:columnCount="2"
+        android:rowCount="3"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="32dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/fill3Button"
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:text="Fill 3"
+            android:background="@drawable/pixel_button_gray"
+            android:textColor="#FFF"
+            android:fontFamily="monospace"
+            android:layout_margin="8dp"/>
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/fill5Button"
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:text="Fill 5"
+            android:background="@drawable/pixel_button_gray"
+            android:textColor="#FFF"
+            android:fontFamily="monospace"
+            android:layout_margin="8dp"/>
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/pour3to5Button"
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:text="3 -> 5"
+            android:background="@drawable/pixel_button_gray"
+            android:textColor="#FFF"
+            android:fontFamily="monospace"
+            android:layout_margin="8dp"/>
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/pour5to3Button"
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:text="5 -> 3"
+            android:background="@drawable/pixel_button_gray"
+            android:textColor="#FFF"
+            android:fontFamily="monospace"
+            android:layout_margin="8dp"/>
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/empty3Button"
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:text="Empty 3"
+            android:background="@drawable/pixel_button_dark"
+            android:textColor="#E0E0E0"
+            android:fontFamily="monospace"
+            android:layout_margin="8dp"/>
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/empty5Button"
+            android:layout_width="0dp"
+            android:layout_columnWeight="1"
+            android:text="Empty 5"
+            android:background="@drawable/pixel_button_dark"
+            android:textColor="#E0E0E0"
+            android:fontFamily="monospace"
+            android:layout_margin="8dp"/>
+
+    </GridLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
