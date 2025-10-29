@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageButton
+import android.content.pm.ActivityInfo
 import com.sirvivar.hellokitty.levels.Level1Activity // Check this import
 import com.sirvivar.hellokitty.levels.Level2Activity // Import Level 2
 
@@ -11,7 +12,9 @@ class LevelSelectActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         setContentView(R.layout.activity_level_select)
+
 
         val level1Button: Button = findViewById(R.id.level1Button)
         val level2Button: Button = findViewById(R.id.level2Button) // Find level 2 button

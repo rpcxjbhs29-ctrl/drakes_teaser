@@ -9,6 +9,7 @@ import android.widget.Toast
 import com.sirvivar.hellokitty.BaseActivity
 import com.sirvivar.hellokitty.R
 import java.lang.Integer.min
+import android.content.pm.ActivityInfo
 
 class Level1Activity : BaseActivity() {
 
@@ -29,6 +30,7 @@ class Level1Activity : BaseActivity() {
     // --- Pouring Logic State ---
     private var selectedJar: Int? = null // null = none, 3 = jar 1, 5 = jar 2
 
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_level1)
@@ -46,6 +48,7 @@ class Level1Activity : BaseActivity() {
         val fill2Button: Button = findViewById(R.id.fill2Button)
         val empty1Button: Button = findViewById(R.id.empty1Button)
         val empty2Button: Button = findViewById(R.id.empty2Button)
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
 
         // --- Set Listeners ---
         backButton.setOnClickListener { finish() }

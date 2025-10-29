@@ -11,6 +11,7 @@ import android.widget.ImageView
 import android.widget.Toast
 import com.sirvivar.hellokitty.BaseActivity
 import com.sirvivar.hellokitty.R
+import android.content.pm.ActivityInfo
 
 class Level2Activity : BaseActivity(), SensorEventListener {
 
@@ -25,6 +26,7 @@ class Level2Activity : BaseActivity(), SensorEventListener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_level2)
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
 
         // Find the UI elements
         batTreeImageView = findViewById(R.id.batTreeImageView)
