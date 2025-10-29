@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".levels.Level3Activity">
+
+    <ImageView
+        android:id="@+id/backgroundImageView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/i3vampirestage"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@+id/backButton"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/circular_button_background"
+        android:contentDescription="Back to levels"
+        android:src="@drawable/ic_arrow_back"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/titleTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="serif-monospace"
+        android:shadowColor="#8F0000"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:shadowRadius="3"
+        android:text="Level 3: The Unseen"
+        android:textColor="#F0F0F0"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/backButton" />
+
+    <TextView
+        android:id="@+id/instructionsTextView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="32dp"
+        android:background="#66000000"
+        android:gravity="center"
+        android:padding="8dp"
+        android:text="Find the real Vampire"
+        android:textColor="#E0E0E0"
+        android:textSize="18sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleTextView" />
+
+    <ImageView
+        android:id="@+id/edison_painting"
+        android:layout_width="91dp"
+        android:layout_height="119dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="32dp"
+        android:contentDescription="A painting"
+        android:src="@drawable/painting"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/instructionsTextView" />
+
+    <ImageView
+        android:id="@+id/light_source"
+        android:layout_width="27dp"
+        android:layout_height="40dp"
+        android:contentDescription="A glowing light source"
+        android:src="@drawable/bulb"
+        android:tag="light"
+        app:layout_constraintBottom_toBottomOf="@id/edison_painting"
+        app:layout_constraintEnd_toEndOf="@id/edison_painting"
+        app:layout_constraintHorizontal_bias="0.171"
+        app:layout_constraintStart_toStartOf="@id/edison_painting"
+        app:layout_constraintTop_toTopOf="@id/edison_painting"
+        app:layout_constraintVertical_bias="0.354" />
+
+    <ImageView
+        android:id="@+id/shelf"
+        android:layout_width="120dp"
+        android:layout_height="80dp"
+        android:layout_marginStart="60dp"
+        android:layout_marginTop="32dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/shelf"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/instructionsTextView" />
+
+    <FrameLayout
+        android:id="@+id/vampire1"
+        android:layout_width="100dp"
+        android:layout_height="200dp"
+        android:layout_marginBottom="32dp"
+        android:tag="vampire1"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/vampire3_container"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="16dp"
+        >
+
+        <FrameLayout
+            android:id="@+id/vampire3"
+            android:layout_width="100dp"
+            android:layout_height="200dp"
+            android:tag="vampire3">
+
+            <ImageView
+                android:id="@+id/shadow1"
+                android:layout_width="85dp"
+                android:layout_height="166dp"
+                android:elevation="10dp"
+                android:src="@drawable/vampire_shadow"
+                android:visibility="invisible" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/vampire3_container"
+        android:layout_width="83dp"
+        android:layout_height="207dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/vampire2"
+        app:layout_constraintStart_toEndOf="@+id/vampire1">
+
+        <ImageView
+            android:id="@+id/shadow3"
+            android:layout_width="80dp"
+            android:layout_height="150dp"
+            android:elevation="10dp"
+            android:src="@drawable/vampire_shadow"
+            android:visibility="invisible" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/vampire2"
+        android:layout_width="100dp"
+        android:layout_height="200dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="32dp"
+        android:tag="vampire2"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/vampire3_container">
+
+        <ImageView
+            android:id="@+id/shadow2"
+            android:layout_width="88dp"
+            android:layout_height="176dp"
+            android:elevation="10dp"
+            android:src="@drawable/vampire_shadow"
+            android:visibility="invisible" />
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
