@@ -8,14 +8,11 @@
     tools:context=".LevelSelectActivity">
 
     <ImageView
+        android:id="@+id/backgroundImageView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="centerCrop"
-        android:src="@drawable/vampire_background1" />
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#A0000000" />
+        android:src="@drawable/level_select_bg" />
 
     <ImageButton
         android:id="@+id/backButton"
@@ -33,9 +30,9 @@
         android:id="@+id/titleTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="100dp"
+        android:layout_marginTop="216dp"
         android:fontFamily="serif-monospace"
-        android:shadowColor="#8F0000"
+        android:shadowColor="#000000"
         android:shadowDx="2"
         android:shadowDy="2"
         android:shadowRadius="3"
@@ -44,73 +41,47 @@
         android:textSize="34sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.495"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="64dp"
-        android:layout_marginEnd="64dp"
-        android:orientation="vertical"
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/level3Button"
+        style="@style/LevelSelectButton"
+        android:text="3"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/titleTextView">
+        app:layout_constraintTop_toBottomOf="@id/titleTextView"
+        app:layout_constraintVertical_bias="0.395" />
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/level1Button"
-            android:layout_width="match_parent"
-            android:layout_height="70dp"
-            android:background="@drawable/pixel_button_red"
-            android:fontFamily="monospace"
-            android:padding="9dp"
-            android:text="LEVEL 1"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/level2Button"
+        style="@style/LevelSelectButton"
+        android:layout_marginBottom="36dp"
+        android:text="2"
+        app:layout_constraintBottom_toTopOf="@id/level3Button"
+        app:layout_constraintEnd_toEndOf="@id:level3Button"
+        app:layout_constraintStart_toStartOf="@id/level3Button" />
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/level2Button"
-            android:layout_width="match_parent"
-            android:layout_height="70dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/pixel_button_red"
-            android:enabled="true"
-            android:fontFamily="monospace"
-            android:padding="8dp"
-            android:text="LEVEL 2"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/level1Button"
+        style="@style/LevelSelectButton"
+        android:text="1"
+        app:layout_constraintTop_toTopOf="@idid/level3Button"
+        app:layout_constraintBottom_toBottomOf="@id/level3Button"
+        app:layout_constraintEnd_toStartOf="@id/level3Button"
+        android:layout_marginEnd="16dp" />
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/level3Button"
-            android:layout_width="match_parent"
-            android:layout_height="70dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/pixel_button_red"
-            android:enabled="true"
-            android:fontFamily="monospace"
-            android:padding="8dp"
-            android:text="LEVEL 3"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/level4Button"
+        style="@style/LevelSelectButton"
+        android:text="4"
+        app:layout_constraintTop_toTopOf="@id/level3Button"
+        app:layout_constraintBottom_toBottomOf="@id/level3Button"
+        app:layout_constraintStart_toEndOf="@id/level3Button"
+        android:layout_marginStart="16dp" />
 
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/level4Button"
-            android:layout_width="match_parent"
-            android:layout_height="70dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/pixel_button_red"
-            android:enabled="true"
-            android:fontFamily="monospace"
-            android:padding="8dp"
-            android:text="LEVEL 4"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
