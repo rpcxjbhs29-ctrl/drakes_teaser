@@ -113,17 +113,18 @@
                 android:text="🩸 = "
                 android:textColor="#FFFFFF"
                 android:textSize="30sp" />
+
             <EditText
                 android:id="@+id/bloodInput"
-                android:layout_width="0dp"
+                android:layout_width="171dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
+                android:backgroundTint="#FFFFFF"
                 android:inputType="number"
                 android:maxLength="1"
                 android:textColor="#FF0000"
                 android:textSize="28sp"
-                android:textStyle="bold"
-                android:backgroundTint="#FFFFFF"/>
+                android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
