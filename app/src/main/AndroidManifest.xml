@@ -39,6 +39,8 @@
         <activity android:name=".levels.Level1Activity" />
         <activity android:name=".levels.Level2Activity" />
         <activity android:name=".levels.Level3Activity" />
+        <activity android:name=".levels.Level4Activity" />
+
     </application>
 
 </manifest>

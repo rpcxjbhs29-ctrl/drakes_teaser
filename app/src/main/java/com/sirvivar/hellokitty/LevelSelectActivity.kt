@@ -5,9 +5,10 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageButton
 import android.content.pm.ActivityInfo
-import com.sirvivar.hellokitty.levels.Level1Activity // Check this import
-import com.sirvivar.hellokitty.levels.Level2Activity // Import Level 2
+import com.sirvivar.hellokitty.levels.Level1Activity
+import com.sirvivar.hellokitty.levels.Level2Activity
 import com.sirvivar.hellokitty.levels.Level3Activity
+import com.sirvivar.hellokitty.levels.Level4Activity
 
 class LevelSelectActivity : BaseActivity() {
 
@@ -20,6 +21,7 @@ class LevelSelectActivity : BaseActivity() {
         val level1Button: Button = findViewById(R.id.level1Button)
         val level2Button: Button = findViewById(R.id.level2Button)
         val level3Button: Button = findViewById(R.id.level3Button)
+        val level4Button: Button = findViewById(R.id.level4Button)
         val backButton: ImageButton = findViewById(R.id.backButton)
 
         level1Button.setOnClickListener {
@@ -38,6 +40,12 @@ class LevelSelectActivity : BaseActivity() {
             val gameIntent = Intent(this, Level3Activity::class.java)
             startActivity(gameIntent)
         }
+
+        level4Button.setOnClickListener {
+            val gameIntent = Intent(this, Level4Activity::class.java)
+            startActivity(gameIntent)
+        }
+
 
         backButton.setOnClickListener {
             finish()
