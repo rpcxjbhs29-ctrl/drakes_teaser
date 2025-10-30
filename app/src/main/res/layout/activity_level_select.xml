@@ -62,14 +62,14 @@
         android:layout_marginBottom="36dp"
         android:text="2"
         app:layout_constraintBottom_toTopOf="@id/level3Button"
-        app:layout_constraintEnd_toEndOf="@id:level3Button"
+        app:layout_constraintEnd_toEndOf="@id/level3Button"
         app:layout_constraintStart_toStartOf="@id/level3Button" />
 
     <androidx.appcompat.widget.AppCompatTextView
         android:id="@+id/level1Button"
         style="@style/LevelSelectButton"
         android:text="1"
-        app:layout_constraintTop_toTopOf="@idid/level3Button"
+        app:layout_constraintTop_toTopOf="@id/level3Button"
         app:layout_constraintBottom_toBottomOf="@id/level3Button"
         app:layout_constraintEnd_toStartOf="@id/level3Button"
         android:layout_marginEnd="16dp" />
