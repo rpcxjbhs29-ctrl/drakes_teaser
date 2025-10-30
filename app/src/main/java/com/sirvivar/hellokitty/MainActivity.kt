@@ -2,7 +2,7 @@ package com.sirvivar.hellokitty // This matches your project structure
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
 import android.content.pm.ActivityInfo
 
@@ -16,9 +16,9 @@ class MainActivity : BaseActivity() {
 
 
         // Find the buttons from the layout file using their IDs
-        val startButton: Button = findViewById(R.id.startButton)
-        val optionsButton: Button = findViewById(R.id.optionsButton)
-        val exitButton: Button = findViewById(R.id.exitButton)
+        val startButton: TextView = findViewById(R.id.startButton)
+        val optionsButton: TextView = findViewById(R.id.optionsButton)
+        val exitButton: TextView = findViewById(R.id.exitButton)
 
         // Set what happens when the "Start Game" button is clicked
         // In Kotlin, we can use a simpler lambda expression
