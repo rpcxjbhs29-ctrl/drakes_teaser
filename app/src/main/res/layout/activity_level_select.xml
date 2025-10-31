@@ -20,13 +20,14 @@
         android:id="@+id/backButton"
         android:layout_width="56dp"
         android:layout_height="56dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
+        android:layout_margin="16dp"
         android:background="@drawable/circular_button_background"
         android:contentDescription="Back to menu"
         android:src="@drawable/ic_arrow_back"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Container for all level buttons -->
 
     <TextView
         android:id="@+id/titleTextView"
@@ -41,78 +42,82 @@
         android:textColor="#F0F0F0"
         android:textSize="34sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/levelButtonsContainer"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.472"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.237" />
+        app:layout_constraintVertical_chainStyle="packed" />
 
-    <GridLayout
-        android:id="@+id/bottomLevelButtonsLayout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:columnCount="1"
-        android:layout_marginTop="32dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.4"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/topLevelButtonsLayout" />
-
-    <LinearLayout
-        android:id="@+id/topLevelButtonsLayout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/levelButtonsContainer"
+        android:layout_width="253dp"
+        android:layout_height="347dp"
+        android:layout_marginStart="32dp"
         android:layout_marginTop="48dp"
+        android:layout_marginEnd="32dp"
+        android:layout_marginBottom="32dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.476"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/titleTextView" />
+        app:layout_constraintTop_toBottomOf="@+id/titleTextView"
+        app:layout_constraintVertical_bias="0.3">
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/level1Button"
-        style="@style/LevelSelectButton"
-        android:layout_width="62dp"
-        android:layout_height="52dp"
-        android:layout_marginStart="80dp"
-        android:layout_marginTop="150dp"
-        android:text="1"
-        app:layout_constraintBottom_toTopOf="@+id/level3Button"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/titleTextView" />
+        <!-- LEVEL 3 - BASE/ANCHOR POINT -->
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/level4Button"
-        style="@style/LevelSelectButton"
-        android:layout_width="63dp"
-        android:layout_height="52dp"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="92dp"
-        android:text="4"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/level1Button" />
+        <!-- LEVEL 1 - Position relative to Level 3 -->
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/level3Button"
-        style="@style/LevelSelectButton"
-        android:layout_width="57dp"
-        android:layout_height="69dp"
-        android:layout_marginTop="4dp"
-        android:text="3"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.468"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/level1Button" />
+        <!-- LEVEL 2 - Position relative to Level 3 -->
 
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/level2Button"
-        style="@style/LevelSelectButton"
-        android:layout_width="59dp"
-        android:layout_height="67dp"
-        android:layout_marginTop="104dp"
-        android:text="2"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.478"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/titleTextView" />
+        <!-- LEVEL 4 - Position relative to Level 3 -->
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/level3Button"
+            style="@style/LevelSelectButton"
+            android:layout_width="61dp"
+            android:layout_height="95dp"
+            android:text="3"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.52"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/level1Button"
+            style="@style/LevelSelectButton"
+            android:layout_width="60dp"
+            android:layout_height="91dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="40dp"
+            android:text="1"
+            app:layout_constraintBottom_toBottomOf="@+id/level3Button"
+            app:layout_constraintEnd_toStartOf="@+id/level3Button" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/level2Button"
+            style="@style/LevelSelectButton"
+            android:layout_width="64dp"
+            android:layout_height="85dp"
+            android:layout_marginBottom="8dp"
+            android:text="2"
+            app:layout_constraintBottom_toTopOf="@+id/level3Button"
+            app:layout_constraintEnd_toEndOf="@+id/level3Button"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintStart_toStartOf="@+id/level3Button" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/level4Button"
+            style="@style/LevelSelectButton"
+            android:layout_width="59dp"
+            android:layout_height="84dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="44dp"
+            android:text="4"
+            app:layout_constraintBottom_toBottomOf="@+id/level3Button"
+            app:layout_constraintStart_toEndOf="@+id/level3Button" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
